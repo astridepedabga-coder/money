@@ -5,415 +5,118 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f3ece1">
   <title>Mon Argent</title>
-
-  <!-- PWA / iPhone -->
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mon Argent">
-
   <style>
-    :root {
-      --bg: #f3ece1;
-      --bg-soft: #ede3d4;
-      --card: #faf5ec;
-      --card-2: #f2e8d8;
-      --text: #4a3728;
-      --muted: #9c8671;
-      --brown: #6b4423;
-      --caramel: #b67b4b;
-      --terra: #c47a5a;
-      --noisette: #8c5e3c;
-      --green: #6f9464;
-      --red: #b85c4a;
-      --border: #e6dac8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px 16px 48px;
-      max-width: 480px;
-      margin: 0 auto;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .fond-motifs {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .fond-motifs svg { width: 100%; height: 100%; }
-
-    .contenu { position: relative; z-index: 1; }
-
-    .entete {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      padding: 0 4px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--brown);
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-    }
-    .entete .dessin { width: 64px; height: 64px; flex-shrink: 0; }
-
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 22px rgba(107, 68, 35, 0.08);
-      position: relative;
-      overflow: hidden;
-    }
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--noisette);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card-title svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    .solde-card {
-      position: relative;
-      background: linear-gradient(145deg, #faf5ec 0%, #f0e4d2 100%);
-      border: 1.5px solid var(--border);
-      border-radius: 28px;
-      padding: 22px 22px 24px;
-      margin-bottom: 18px;
-      overflow: hidden;
-      box-shadow: 0 10px 26px rgba(107, 68, 35, 0.12);
-    }
-    .solde-card .vague {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 54px;
-      width: 100%;
-      pointer-events: none;
-    }
-    .solde-card .dessin-coin {
-      position: absolute;
-      top: -8px; right: -8px;
-      width: 96px; height: 96px;
-      opacity: 0.85;
-      pointer-events: none;
-    }
-    .solde-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 1;
-    }
-    .solde-valeur {
-      font-size: 38px;
-      font-weight: 800;
-      margin-top: 4px;
-      letter-spacing: -1px;
-      color: var(--brown);
-      position: relative;
-      z-index: 1;
-    }
-    .solde-valeur small {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--caramel);
-      margin-left: 4px;
-    }
-    .solde-detail {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      position: relative;
-      z-index: 1;
-      line-height: 1.6;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field:last-of-type { margin-bottom: 18px; }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.2px;
-    }
-    input, select {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      font-size: 16px;
-      background: var(--card-2);
-      color: var(--text);
-      font-family: inherit;
-      transition: border-color 0.2s, background 0.2s;
-      outline: none;
-    }
-    input:focus, select:focus {
-      border-color: var(--caramel);
-      background: #fdf9f1;
-    }
-    input::placeholder { color: #b8a58f; }
-
-    select {
-      appearance: none;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%239c8671' d='M6 8L2 4h8z'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-      padding-right: 40px;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 20px; height: 20px;
-      accent-color: var(--caramel);
-      flex-shrink: 0;
-    }
-    .checkbox-row label {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #c48a58 0%, #9a6338 100%);
-      color: #fffaf2;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.15s, box-shadow 0.2s;
-      letter-spacing: 0.3px;
-      box-shadow: 0 6px 16px rgba(154, 99, 56, 0.32);
-    }
-    .btn:active {
-      transform: scale(0.97);
-      box-shadow: 0 3px 8px rgba(154, 99, 56, 0.25);
-    }
-    .btn-secondaire {
-      background: var(--card-2);
-      color: var(--brown);
-      border: 1.5px solid var(--border);
-      box-shadow: none;
-      margin-top: 10px;
-    }
-
-    .totaux-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-    }
-    .total-item {
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 6px;
-      text-align: center;
-    }
-    .total-item .total-label {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-    .total-item .total-valeur {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--red);
-      margin-top: 4px;
-    }
-
-    .lieux-list { display: flex; flex-direction: column; gap: 8px; }
-    .lieu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-    .lieu-nom { font-size: 14px; font-weight: 700; color: var(--brown); }
-    .lieu-montant { font-size: 14px; font-weight: 800; color: var(--caramel); }
-
-    .transaction {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1.5px dashed var(--border);
-    }
-    .transaction:last-child { border-bottom: none; padding-bottom: 0; }
-    .transaction:first-child { padding-top: 0; }
-
-    .tx-icon {
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-    }
-    .tx-icon svg { width: 22px; height: 22px; }
-
-    .tx-infos { flex: 1; min-width: 0; }
-    .tx-note {
-      font-size: 15px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--brown);
-    }
-    .tx-date {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .tx-montant {
-      font-size: 15px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .tx-montant.entree { color: var(--green); }
-    .tx-montant.depense { color: var(--red); }
-
-    .tx-supprimer {
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-      color: var(--muted);
-      width: 30px; height: 30px;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, color 0.2s;
-    }
-    .tx-supprimer:active {
-      background: #f6e2da;
-      color: var(--red);
-      border-color: #e4c2b7;
-    }
-
-    .vide {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 20px 0 8px;
-      font-style: italic;
-    }
-    .vide .dessin-vide {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 10px;
-      display: block;
-    }
-
-    .progression-barre {
-      width: 100%;
-      height: 12px;
-      background: var(--card-2);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .progression-remplissage {
-      height: 100%;
-      background: linear-gradient(90deg, #c48a58, #8c5e3c);
-      border-radius: 999px;
-      transition: width 0.4s;
-    }
-    .eco-detail {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
+    :root{--bg:#f3ece1;--card:#faf5ec;--card-2:#f2e8d8;--text:#4a3728;--muted:#9c8671;--brown:#6b4423;--caramel:#b67b4b;--noisette:#8c5e3c;--green:#6f9464;--red:#b85c4a;--border:#e6dac8;}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px 16px 48px;max-width:480px;margin:0 auto;position:relative;overflow-x:hidden;}
+    .fond-motifs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .fond-motifs svg{width:100%;height:100%;}
+    .contenu{position:relative;z-index:1;}
+    .entete{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding:0 4px;}
+    h1{font-size:28px;font-weight:800;color:var(--brown);font-family:Georgia,"Times New Roman",serif;font-style:italic;}
+    .entete .dessin{width:64px;height:64px;flex-shrink:0;}
+    .card{background:var(--card);border:1.5px solid var(--border);border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(107,68,35,0.08);position:relative;overflow:hidden;}
+    .card-title{font-size:13px;font-weight:700;color:var(--noisette);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+    .card-title svg{width:20px;height:20px;flex-shrink:0;}
+    .solde-card{position:relative;background:linear-gradient(145deg,#faf5ec 0%,#f0e4d2 100%);border:1.5px solid var(--border);border-radius:28px;padding:22px;margin-bottom:18px;overflow:hidden;box-shadow:0 10px 26px rgba(107,68,35,0.12);}
+    .solde-card .vague{position:absolute;bottom:0;left:0;right:0;height:54px;width:100%;pointer-events:none;}
+    .solde-card .dessin-coin{position:absolute;top:-8px;right:-8px;width:96px;height:96px;opacity:0.85;pointer-events:none;}
+    .solde-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0.8px;text-transform:uppercase;position:relative;z-index:1;}
+    .solde-valeur{font-size:38px;font-weight:800;margin-top:4px;color:var(--brown);position:relative;z-index:1;}
+    .solde-valeur small{font-size:16px;font-weight:600;color:var(--caramel);margin-left:4px;}
+    .solde-detail{margin-top:10px;font-size:12px;color:var(--muted);position:relative;z-index:1;line-height:1.6;}
+    .poches-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative;z-index:1;}
+    .poche{background:var(--card-2);border:1.5px solid var(--border);border-radius:16px;padding:12px;}
+    .poche-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;}
+    .poche-valeur{font-size:16px;font-weight:800;color:var(--brown);margin-top:4px;}
+    .field{margin-bottom:14px;}
+    .field:last-of-type{margin-bottom:18px;}
+    label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+    input,select{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:16px;font-size:16px;background:var(--card-2);color:var(--text);font-family:inherit;outline:none;}
+    input:focus,select:focus{border-color:var(--caramel);background:#fdf9f1;}
+    input::placeholder{color:#b8a58f;}
+    select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%239c8671' d='M6 8L2 4h8z'/></svg>");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;}
+    .checkbox-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+    .checkbox-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--caramel);flex-shrink:0;}
+    .checkbox-row label{margin:0;font-size:13px;color:var(--text);font-weight:600;}
+    .btn{width:100%;padding:16px;border:none;border-radius:999px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#c48a58 0%,#9a6338 100%);color:#fffaf2;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(154,99,56,0.32);}
+    .btn:active{transform:scale(0.97);}
+    .btn-secondaire{background:var(--card-2);color:var(--brown);border:1.5px solid var(--border);box-shadow:none;margin-top:10px;}
+    .totaux-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+    .total-item{background:var(--card-2);border:1.5px solid var(--border);border-radius:16px;padding:12px 6px;text-align:center;}
+    .total-label{font-size:10px;color:var(--muted);font-weight:700;}
+    .total-valeur{font-size:14px;font-weight:800;color:var(--red);margin-top:4px;}
+    .lieux-list{display:flex;flex-direction:column;gap:8px;}
+    .lieu-item{display:flex;justify-content:space-between;align-items:center;background:var(--card-2);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;}
+    .lieu-nom{font-size:14px;font-weight:700;color:var(--brown);}
+    .lieu-montant{font-size:14px;font-weight:800;color:var(--caramel);}
+    .transaction{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1.5px dashed var(--border);}
+    .transaction:last-child{border-bottom:none;padding-bottom:0;}
+    .transaction:first-child{padding-top:0;}
+    .tx-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--card-2);border:1.5px solid var(--border);}
+    .tx-icon svg{width:22px;height:22px;}
+    .tx-infos{flex:1;min-width:0;}
+    .tx-note{font-size:15px;font-weight:700;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tx-date{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tx-montant{font-size:15px;font-weight:800;flex-shrink:0;}
+    .tx-montant.entree{color:var(--green);}
+    .tx-montant.depense{color:var(--red);}
+    .tx-actions{display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+    .tx-action{background:var(--card-2);border:1.5px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:10px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+    .tx-action.supprimer:active{background:#f6e2da;color:var(--red);}
+    .tx-action.modifier:active{background:#efe3cf;color:var(--caramel);}
+    .vide{text-align:center;color:var(--muted);font-size:14px;padding:20px 0 8px;font-style:italic;}
+    .progression-barre{width:100%;height:12px;background:var(--card-2);border:1.5px solid var(--border);border-radius:999px;overflow:hidden;margin-top:10px;}
+    .progression-remplissage{height:100%;background:linear-gradient(90deg,#c48a58,#8c5e3c);border-radius:999px;transition:width 0.4s;}
+    .eco-detail{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;}
+    .modale-fond{position:fixed;inset:0;background:rgba(74,55,40,0.45);display:none;align-items:flex-end;justify-content:center;z-index:100;}
+    .modale-fond.ouvert{display:flex;}
+    .modale{background:var(--card);border-radius:28px 28px 0 0;padding:22px 18px 28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;border-top:1.5px solid var(--border);}
+    .modale-titre{font-size:18px;font-weight:800;color:var(--brown);margin-bottom:16px;font-family:Georgia,serif;font-style:italic;}
+    .modale-actions{display:flex;gap:10px;margin-top:8px;}
+    .modale-actions .btn{margin:0;}
   </style>
 </head>
 <body>
-
   <div class="fond-motifs">
     <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
       <path d="M-20 120 C 80 80, 160 150, 260 110 C 330 80, 380 120, 420 100 L420 180 C 340 200, 280 150, 200 190 C 120 230, 60 180, -20 210 Z" fill="#e8dac5" opacity="0.55"/>
       <path d="M-20 600 C 90 560, 170 630, 270 590 C 340 560, 390 600, 420 580 L420 680 C 330 700, 260 640, 180 680 C 100 720, 50 670, -20 700 Z" fill="#e2d2ba" opacity="0.5"/>
       <g fill="#b9a37f" opacity="0.42" stroke="#a38b66" stroke-width="1.2">
         <path d="M32 285 C45 268 66 270 74 286 C61 300 42 300 32 285 Z"/>
-        <path d="M52 286 C64 286 67 300 62 308" fill="none"/>
+        <path d="M42 286 Q56 284 68 287 M48 285 Q47 279 44 276" fill="none"/>
         <path d="M338 310 C350 292 371 292 382 308 C371 323 348 322 338 310 Z"/>
-        <path d="M358 310 C368 310 372 321 367 330" fill="none"/>
+        <path d="M348 309 Q363 306 376 309 M356 307 Q355 301 351 298" fill="none"/>
         <path d="M62 535 C73 518 94 520 104 535 C92 550 72 550 62 535 Z"/>
+        <path d="M72 534 Q86 531 98 536" fill="none"/>
         <path d="M300 650 C312 632 334 634 342 650 C331 665 310 664 300 650 Z"/>
+        <path d="M310 649 Q324 646 336 651" fill="none"/>
       </g>
       <g opacity="0.36" stroke="#9c8060" stroke-width="1.8" fill="#dfcba9" transform="rotate(-10 52 410)">
         <rect x="18" y="390" width="62" height="32" rx="5"/>
         <rect x="24" y="384" width="62" height="32" rx="5" fill="#eadbbf"/>
         <circle cx="55" cy="400" r="7" fill="#f4ead7"/>
-        <text x="55" y="403" text-anchor="middle" font-size="8" font-family="sans-serif" font-weight="700" fill="#8c5e3c">F</text>
+        <text x="55" y="403" text-anchor="middle" font-size="8" font-family="sans-serif" font-weight="700" fill="#8c5e3c" stroke="none">F</text>
       </g>
       <g opacity="0.32" stroke="#9c8060" stroke-width="1.8" fill="#eadbbf" transform="rotate(9 335 500)">
         <rect x="304" y="482" width="58" height="30" rx="5"/>
         <circle cx="333" cy="497" r="6" fill="#f4ead7"/>
-        <text x="333" y="500" text-anchor="middle" font-size="7" font-family="sans-serif" font-weight="700" fill="#8c5e3c">F</text>
+        <text x="333" y="500" text-anchor="middle" font-size="7" font-family="sans-serif" font-weight="700" fill="#8c5e3c" stroke="none">F</text>
       </g>
       <g opacity="0.42" fill="#dabd8e" stroke="#a2794e" stroke-width="2">
-        <circle cx="48" cy="680" r="13"/>
-        <circle cx="48" cy="680" r="7" fill="#f1e5cf"/>
-        <circle cx="326" cy="218" r="11"/>
-        <circle cx="326" cy="218" r="6" fill="#f1e5cf"/>
-        <circle cx="365" cy="728" r="9"/>
-        <circle cx="365" cy="728" r="5" fill="#f1e5cf"/>
+        <circle cx="48" cy="680" r="13"/><circle cx="48" cy="680" r="7" fill="#f1e5cf"/>
+        <circle cx="326" cy="218" r="11"/><circle cx="326" cy="218" r="6" fill="#f1e5cf"/>
+        <circle cx="365" cy="728" r="9"/><circle cx="365" cy="728" r="5" fill="#f1e5cf"/>
       </g>
       <g fill="#c47a5a" opacity="0.26">
-        <circle cx="320" cy="160" r="4"/>
-        <circle cx="60" cy="230" r="3"/>
-        <circle cx="300" cy="420" r="3.5"/>
-        <circle cx="110" cy="620" r="3"/>
-        <circle cx="190" cy="260" r="2.5"/>
-        <circle cx="370" cy="560" r="3"/>
+        <circle cx="320" cy="160" r="4"/><circle cx="60" cy="230" r="3"/>
+        <circle cx="300" cy="420" r="3.5"/><circle cx="110" cy="620" r="3"/>
+        <circle cx="190" cy="260" r="2.5"/><circle cx="370" cy="560" r="3"/>
         <circle cx="35" cy="760" r="4"/>
       </g>
       <g fill="none" stroke="#c47a5a" stroke-width="2" stroke-linecap="round" opacity="0.22">
@@ -425,7 +128,6 @@
   </div>
 
   <div class="contenu">
-
     <div class="entete">
       <h1>Mon Argent</h1>
       <svg class="dessin" viewBox="0 0 64 64" fill="none">
@@ -435,15 +137,14 @@
         <text x="34" y="30" text-anchor="middle" font-size="7" font-weight="700" fill="#6b4423" font-family="sans-serif">F</text>
         <circle cx="14" cy="48" r="6" fill="#f0d9b5" stroke="#b67b4b" stroke-width="2"/>
         <circle cx="24" cy="52" r="5" fill="#e8c99c" stroke="#b67b4b" stroke-width="2"/>
-        <text x="14" y="51" text-anchor="middle" font-size="7" font-weight="700" fill="#8c5e3c" font-family="sans-serif">F</text>
       </svg>
     </div>
 
+    <!-- Carte dépense réelle -->
     <div class="solde-card">
       <svg class="dessin-coin" viewBox="0 0 100 100" fill="none">
         <rect x="34" y="28" width="38" height="20" rx="4" transform="rotate(-12 53 38)" fill="#e8c99c" stroke="#8c5e3c" stroke-width="2"/>
         <circle cx="53" cy="38" r="4" fill="#faf5ec" stroke="#8c5e3c" stroke-width="1.5"/>
-        <path d="M20 62 C 28 54, 40 58, 48 50 C 56 42, 66 46, 74 38" stroke="#c47a5a" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
       </svg>
       <svg class="vague" viewBox="0 0 400 54" preserveAspectRatio="none">
         <path d="M0 28 C 70 8, 130 44, 200 24 C 270 4, 330 40, 400 18 L400 54 L0 54 Z" fill="#e8d8c0" opacity="0.7"/>
@@ -452,48 +153,53 @@
       <div class="solde-label">Ce que tu peux vraiment dépenser</div>
       <div id="solde-reel" class="solde-valeur">0 <small>FCFA</small></div>
       <div class="solde-detail" id="detail-solde"></div>
+      <div class="poches-grid">
+        <div class="poche">
+          <div class="poche-label">Mon budget</div>
+          <div class="poche-valeur" id="poche-budget">0 F</div>
+        </div>
+        <div class="poche">
+          <div class="poche-label">Économies</div>
+          <div class="poche-valeur" id="poche-eco">0 F</div>
+        </div>
+        <div class="poche">
+          <div class="poche-label">Argent des autres</div>
+          <div class="poche-valeur" id="poche-autres">0 F</div>
+        </div>
+        <div class="poche">
+          <div class="poche-label">Objectifs</div>
+          <div class="poche-valeur" id="poche-objectif">0 F</div>
+        </div>
+      </div>
     </div>
 
+    <!-- Totaux -->
     <div class="card">
       <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round">
-          <path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-7"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-7"/></svg>
         Dépenses
       </div>
       <div class="totaux-grid">
-        <div class="total-item">
-          <div class="total-label">AUJOURD'HUI</div>
-          <div id="total-jour" class="total-valeur">0 F</div>
-        </div>
-        <div class="total-item">
-          <div class="total-label">SEMAINE</div>
-          <div id="total-semaine" class="total-valeur">0 F</div>
-        </div>
-        <div class="total-item">
-          <div class="total-label">MOIS</div>
-          <div id="total-mois" class="total-valeur">0 F</div>
-        </div>
+        <div class="total-item"><div class="total-label">AUJOURD'HUI</div><div id="total-jour" class="total-valeur">0 F</div></div>
+        <div class="total-item"><div class="total-label">SEMAINE</div><div id="total-semaine" class="total-valeur">0 F</div></div>
+        <div class="total-item"><div class="total-label">MOIS</div><div id="total-mois" class="total-valeur">0 F</div></div>
       </div>
     </div>
 
+    <!-- Localisation -->
     <div class="card">
       <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
-          <circle cx="12" cy="10" r="2.5"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         Où est rangé l'argent
       </div>
       <div id="lieux-list" class="lieux-list"></div>
       <div class="eco-detail" id="lieux-vide">Aucune localisation enregistrée.</div>
     </div>
 
+    <!-- Économies -->
     <div class="card">
       <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v18M7 8h10M7 16h10"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M7 8h10M7 16h10"/></svg>
         Économies
       </div>
       <div class="field">
@@ -511,52 +217,53 @@
         <label for="eco-quotidien">Montant par jour (FCFA)</label>
         <input type="number" id="eco-quotidien" inputmode="numeric" placeholder="Ex : 200 ou 500" oninput="sauvegarderEco()">
       </div>
-      <div class="progression-barre">
-        <div id="eco-progression" class="progression-remplissage" style="width:0%"></div>
-      </div>
+      <div class="progression-barre"><div id="eco-progression" class="progression-remplissage" style="width:0%"></div></div>
       <div class="eco-detail" id="eco-detail">Définissez un objectif pour commencer.</div>
-      <button class="btn btn-secondaire" onclick="ajouterEpargne()">Ajouter un versement d'épargne</button>
     </div>
 
+    <!-- Formulaire -->
     <div class="card">
       <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round">
-          <path d="M12 5v14M5 12h14"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Nouvelle transaction
       </div>
 
       <div class="field">
         <label for="type">Type</label>
         <select id="type">
-          <option value="depense">Dépense</option>
           <option value="entree">Entrée d'argent</option>
+          <option value="depense">Dépense</option>
         </select>
       </div>
-
       <div class="field">
         <label for="montant">Montant (FCFA)</label>
         <input type="number" id="montant" inputmode="numeric" placeholder="Ex : 500">
       </div>
-
       <div class="field">
         <label for="date">Date</label>
         <input type="date" id="date">
       </div>
 
-      <div class="field">
-        <label for="lieu">Où est rangé cet argent ? (optionnel)</label>
-        <input type="text" id="lieu" placeholder="Ex : portefeuille, tiroir, banque">
+      <!-- Poche pour une ENTRÉE -->
+      <div class="field" id="champ-poche-entree">
+        <label for="poche-entree">D'où vient cet argent ?</label>
+        <select id="poche-entree">
+          <option value="budget">Mon budget</option>
+          <option value="economie">Mes économies</option>
+          <option value="autres">Argent des autres</option>
+          <option value="objectif">Pour un objectif précis</option>
+        </select>
       </div>
 
-      <div class="field">
-        <label for="note">Note / Pour quoi ? (optionnel)</label>
-        <input type="text" id="note" placeholder="Ex : riz et sauce">
-      </div>
-
-      <div class="checkbox-row">
-        <input type="checkbox" id="argent-autres" onchange="toggleAutres()">
-        <label for="argent-autres">C'est de l'argent des autres</label>
+      <!-- Poche pour une DÉPENSE -->
+      <div class="field" id="champ-poche-depense" style="display:none;">
+        <label for="poche-depense">D'où sort cet argent ?</label>
+        <select id="poche-depense">
+          <option value="budget">Mon budget</option>
+          <option value="economie">Mes économies</option>
+          <option value="autres">Argent des autres / donné</option>
+          <option value="objectif">Argent d'objectif</option>
+        </select>
       </div>
 
       <div class="field" id="champ-autres" style="display:none;">
@@ -564,62 +271,152 @@
         <input type="text" id="pour-quoi-autres" placeholder="Ex : dette à Paul, fonds commun">
       </div>
 
+      <div class="field" id="champ-objectif" style="display:none;">
+        <label for="nom-objectif">Nom de l'objectif</label>
+        <input type="text" id="nom-objectif" placeholder="Ex : coiffure">
+      </div>
+
+      <div class="field">
+        <label for="lieu">Où est rangé cet argent ? (optionnel)</label>
+        <input type="text" id="lieu" placeholder="Ex : portefeuille, tiroir, banque">
+      </div>
+      <div class="field">
+        <label for="note">Note / Pour quoi ? (optionnel)</label>
+        <input type="text" id="note" placeholder="Ex : riz et sauce">
+      </div>
+
       <button class="btn" onclick="ajouter()">Ajouter</button>
     </div>
 
+    <!-- Historique -->
     <div class="card">
       <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b67b4b" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         Historique
       </div>
       <div id="liste"></div>
     </div>
+  </div>
 
+  <!-- Modale de modification -->
+  <div class="modale-fond" id="modale-fond">
+    <div class="modale">
+      <div class="modale-titre">Modifier la transaction</div>
+
+      <div class="field">
+        <label for="m-type">Type</label>
+        <select id="m-type" onchange="majChampsModale()">
+          <option value="entree">Entrée d'argent</option>
+          <option value="depense">Dépense</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-montant">Montant (FCFA)</label>
+        <input type="number" id="m-montant" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="m-date">Date</label>
+        <input type="date" id="m-date">
+      </div>
+
+      <div class="field">
+        <label for="m-poche">Poche / provenance</label>
+        <select id="m-poche" onchange="majChampsModale()">
+          <option value="budget">Mon budget</option>
+          <option value="economie">Mes économies</option>
+          <option value="autres">Argent des autres</option>
+          <option value="objectif">Objectif précis</option>
+        </select>
+      </div>
+
+      <div class="field" id="m-champ-autres" style="display:none;">
+        <label for="m-pourquoi-autres">Pour quoi / à qui ?</label>
+        <input type="text" id="m-pourquoi-autres">
+      </div>
+      <div class="field" id="m-champ-objectif" style="display:none;">
+        <label for="m-nom-objectif">Nom de l'objectif</label>
+        <input type="text" id="m-nom-objectif">
+      </div>
+
+      <div class="field">
+        <label for="m-lieu">Où est rangé cet argent ?</label>
+        <input type="text" id="m-lieu">
+      </div>
+      <div class="field">
+        <label for="m-note">Note / Pour quoi ?</label>
+        <input type="text" id="m-note">
+      </div>
+
+      <div class="modale-actions">
+        <button class="btn btn-secondaire" onclick="fermerModale()">Annuler</button>
+        <button class="btn" onclick="enregistrerModification()">Enregistrer</button>
+      </div>
+    </div>
   </div>
 
   <script>
     let transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
-    let economie = JSON.parse(localStorage.getItem('economie') || '{"mode":"objectif","objectif":0,"quotidien":0,"epargne":0}');
+    let economie = JSON.parse(localStorage.getItem('economie') || '{"mode":"objectif","objectif":0,"quotidien":0}');
+    let idEnModification = null;
 
-    function sauvegarder() {
-      localStorage.setItem('transactions', JSON.stringify(transactions));
-    }
+    // Migration douce des anciennes données
+    transactions = transactions.map(t => {
+      if (!t.poche) {
+        if (t.estArgentDesAutres) t.poche = 'autres';
+        else if (t.estObjectif) t.poche = 'objectif';
+        else t.poche = 'budget';
+      }
+      return t;
+    });
+    localStorage.setItem('transactions', JSON.stringify(transactions));
 
-    function sauvegarderEco() {
+    function sauvegarder(){ localStorage.setItem('transactions', JSON.stringify(transactions)); }
+    function sauvegarderEco(){
       economie.mode = document.getElementById('eco-mode').value;
       economie.objectif = parseFloat(document.getElementById('eco-objectif').value) || 0;
       economie.quotidien = parseFloat(document.getElementById('eco-quotidien').value) || 0;
       localStorage.setItem('economie', JSON.stringify(economie));
       afficher();
     }
-
-    function changerModeEco() {
+    function changerModeEco(){
       const mode = document.getElementById('eco-mode').value;
       document.getElementById('eco-objectif-field').style.display = mode === 'objectif' ? 'block' : 'none';
       document.getElementById('eco-quotidien-field').style.display = mode === 'quotidien' ? 'block' : 'none';
       sauvegarderEco();
     }
 
-    function toggleAutres() {
-      const coche = document.getElementById('argent-autres').checked;
-      document.getElementById('champ-autres').style.display = coche ? 'block' : 'none';
+    function majChampsFormulaire(){
+      const type = document.getElementById('type').value;
+      document.getElementById('champ-poche-entree').style.display = type === 'entree' ? 'block' : 'none';
+      document.getElementById('champ-poche-depense').style.display = type === 'depense' ? 'block' : 'none';
+
+      const poche = type === 'entree'
+        ? document.getElementById('poche-entree').value
+        : document.getElementById('poche-depense').value;
+
+      document.getElementById('champ-autres').style.display = poche === 'autres' ? 'block' : 'none';
+      document.getElementById('champ-objectif').style.display = poche === 'objectif' ? 'block' : 'none';
     }
 
-    function ajouter() {
+    function majChampsModale(){
+      const poche = document.getElementById('m-poche').value;
+      document.getElementById('m-champ-autres').style.display = poche === 'autres' ? 'block' : 'none';
+      document.getElementById('m-champ-objectif').style.display = poche === 'objectif' ? 'block' : 'none';
+    }
+
+    function ajouter(){
       const type = document.getElementById('type').value;
       const montant = parseFloat(document.getElementById('montant').value);
       const note = document.getElementById('note').value.trim();
       const dateInput = document.getElementById('date').value;
       const lieu = document.getElementById('lieu').value.trim();
-      const estAutres = document.getElementById('argent-autres').checked;
+      const poche = type === 'entree'
+        ? document.getElementById('poche-entree').value
+        : document.getElementById('poche-depense').value;
       const pourQuoiAutres = document.getElementById('pour-quoi-autres').value.trim();
+      const nomObjectif = document.getElementById('nom-objectif').value.trim();
 
-      if (!montant || montant <= 0) {
-        alert('Entrez un montant valide.');
-        return;
-      }
+      if (!montant || montant <= 0){ alert('Entrez un montant valide.'); return; }
 
       transactions.push({
         id: Date.now(),
@@ -627,8 +424,9 @@
         montant: montant,
         note: note,
         lieu: lieu,
-        estArgentDesAutres: estAutres,
+        poche: poche,
         pourQuoiAutres: pourQuoiAutres,
+        nomObjectif: nomObjectif,
         date: dateInput ? new Date(dateInput).toISOString() : new Date().toISOString()
       });
 
@@ -636,49 +434,92 @@
       document.getElementById('montant').value = '';
       document.getElementById('note').value = '';
       document.getElementById('lieu').value = '';
-      document.getElementById('argent-autres').checked = false;
       document.getElementById('pour-quoi-autres').value = '';
-      toggleAutres();
+      document.getElementById('nom-objectif').value = '';
       afficher();
     }
 
-    function ajouterEpargne() {
-      const montant = parseFloat(prompt('Montant à épargner (FCFA) :'));
-      if (!montant || montant <= 0) return;
-      economie.epargne = (economie.epargne || 0) + montant;
-      localStorage.setItem('economie', JSON.stringify(economie));
-      afficher();
-    }
-
-    function supprimer(id) {
+    function supprimer(id){
+      if (!confirm('Supprimer cette transaction ?')) return;
       transactions = transactions.filter(t => t.id !== id);
       sauvegarder();
       afficher();
     }
 
-    function afficher() {
-      let argentEnMain = 0;
-      let argentDesAutres = 0;
-      let epargne = economie.epargne || 0;
+    function ouvrirModale(id){
+      const t = transactions.find(x => x.id === id);
+      if (!t) return;
+      idEnModification = id;
+      document.getElementById('m-type').value = t.type;
+      document.getElementById('m-montant').value = t.montant;
+      document.getElementById('m-date').value = t.date ? new Date(t.date).toISOString().split('T')[0] : '';
+      document.getElementById('m-poche').value = t.poche || 'budget';
+      document.getElementById('m-pourquoi-autres').value = t.pourQuoiAutres || '';
+      document.getElementById('m-nom-objectif').value = t.nomObjectif || '';
+      document.getElementById('m-lieu').value = t.lieu || '';
+      document.getElementById('m-note').value = t.note || '';
+      majChampsModale();
+      document.getElementById('modale-fond').classList.add('ouvert');
+    }
+
+    function fermerModale(){
+      document.getElementById('modale-fond').classList.remove('ouvert');
+      idEnModification = null;
+    }
+
+    function enregistrerModification(){
+      const t = transactions.find(x => x.id === idEnModification);
+      if (!t) return;
+      const montant = parseFloat(document.getElementById('m-montant').value);
+      if (!montant || montant <= 0){ alert('Entrez un montant valide.'); return; }
+
+      t.type = document.getElementById('m-type').value;
+      t.montant = montant;
+      const dateInput = document.getElementById('m-date').value;
+      t.date = dateInput ? new Date(dateInput).toISOString() : t.date;
+      t.poche = document.getElementById('m-poche').value;
+      t.pourQuoiAutres = document.getElementById('m-pourquoi-autres').value.trim();
+      t.nomObjectif = document.getElementById('m-nom-objectif').value.trim();
+      t.lieu = document.getElementById('m-lieu').value.trim();
+      t.note = document.getElementById('m-note').value.trim();
+
+      sauvegarder();
+      fermerModale();
+      afficher();
+    }
+
+    function afficher(){
+      // Calcul des 4 poches
+      let budget = 0;
+      let economies = 0;
+      let autres = 0;
+      let objectif = 0;
 
       transactions.forEach(t => {
-        if (t.type === 'entree') {
-          argentEnMain += t.montant;
-          if (t.estArgentDesAutres) argentDesAutres += t.montant;
-        } else {
-          argentEnMain -= t.montant;
-        }
+        const p = t.poche || 'budget';
+        const signe = t.type === 'entree' ? 1 : -1;
+        const val = t.montant * signe;
+        if (p === 'budget') budget += val;
+        else if (p === 'economie') economies += val;
+        else if (p === 'autres') autres += val;
+        else if (p === 'objectif') objectif += val;
       });
 
-      const depenseReelle = argentEnMain - argentDesAutres - epargne;
+      // Ce que tu peux vraiment dépenser = budget - argent des autres
+      const depenseReelle = budget - autres;
 
       document.getElementById('solde-reel').innerHTML =
         depenseReelle.toLocaleString('fr-FR') + ' <small>FCFA</small>';
       document.getElementById('detail-solde').innerHTML =
-        `Argent en main : ${argentEnMain.toLocaleString('fr-FR')} FCFA<br>` +
-        `− Argent des autres : ${argentDesAutres.toLocaleString('fr-FR')} FCFA<br>` +
-        `− Économies : ${epargne.toLocaleString('fr-FR')} FCFA`;
+        `Mon budget : ${budget.toLocaleString('fr-FR')} FCFA<br>` +
+        `− Argent des autres : ${autres.toLocaleString('fr-FR')} FCFA`;
 
+      document.getElementById('poche-budget').textContent = budget.toLocaleString('fr-FR') + ' F';
+      document.getElementById('poche-eco').textContent = economies.toLocaleString('fr-FR') + ' F';
+      document.getElementById('poche-autres').textContent = autres.toLocaleString('fr-FR') + ' F';
+      document.getElementById('poche-objectif').textContent = objectif.toLocaleString('fr-FR') + ' F';
+
+      // Totaux dépenses
       const maintenant = new Date();
       const debutJour = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
       const debutSemaine = new Date(debutJour);
@@ -699,16 +540,13 @@
       document.getElementById('total-semaine').textContent = totalSemaine.toLocaleString('fr-FR') + ' F';
       document.getElementById('total-mois').textContent = totalMois.toLocaleString('fr-FR') + ' F';
 
+      // Localisation
       const lieuxMap = {};
       transactions.forEach(t => {
-        if (t.type === 'entree' && t.lieu) {
-          lieuxMap[t.lieu] = (lieuxMap[t.lieu] || 0) + t.montant;
-        }
-        if (t.type === 'depense' && t.lieu) {
-          lieuxMap[t.lieu] = (lieuxMap[t.lieu] || 0) - t.montant;
-        }
+        if (!t.lieu) return;
+        const signe = t.type === 'entree' ? 1 : -1;
+        lieuxMap[t.lieu] = (lieuxMap[t.lieu] || 0) + t.montant * signe;
       });
-
       const lieuxList = document.getElementById('lieux-list');
       const lieuxVide = document.getElementById('lieux-vide');
       const lieuxEntries = Object.entries(lieuxMap).filter(([_, v]) => v !== 0);
@@ -726,48 +564,36 @@
         `).join('');
       }
 
+      // Économies (objectif)
       const mode = economie.mode || 'objectif';
       let progression = 0;
       let detail = '';
+      const epargne = economies;
 
       if (mode === 'objectif') {
-        const objectif = economie.objectif || 0;
-        progression = objectif > 0 ? Math.min(100, (epargne / objectif) * 100) : 0;
-        detail = objectif > 0
-          ? `${epargne.toLocaleString('fr-FR')} / ${objectif.toLocaleString('fr-FR')} FCFA (${Math.round(progression)}%)`
+        const obj = economie.objectif || 0;
+        progression = obj > 0 ? Math.min(100, (epargne / obj) * 100) : 0;
+        detail = obj > 0
+          ? `${epargne.toLocaleString('fr-FR')} / ${obj.toLocaleString('fr-FR')} FCFA (${Math.round(progression)}%)`
           : 'Définissez un objectif pour commencer.';
       } else {
-        const quotidien = economie.quotidien || 0;
-        progression = quotidien > 0 ? Math.min(100, (epargne / (quotidien * 30)) * 100) : 0;
-        detail = quotidien > 0
-          ? `Objectif : ${quotidien.toLocaleString('fr-FR')} FCFA par jour. Épargné : ${epargne.toLocaleString('fr-FR')} FCFA.`
+        const quot = economie.quotidien || 0;
+        progression = quot > 0 ? Math.min(100, (epargne / (quot * 30)) * 100) : 0;
+        detail = quot > 0
+          ? `Objectif : ${quot.toLocaleString('fr-FR')} FCFA par jour. Épargné : ${epargne.toLocaleString('fr-FR')} FCFA.`
           : 'Définissez un montant par jour pour commencer.';
       }
-
       document.getElementById('eco-progression').style.width = progression + '%';
       document.getElementById('eco-detail').textContent = detail;
 
+      // Historique
       const listeEl = document.getElementById('liste');
       if (transactions.length === 0) {
-        listeEl.innerHTML = `
-          <div class="vide">
-            <svg class="dessin-vide" viewBox="0 0 120 120" fill="none">
-              <ellipse cx="60" cy="96" rx="38" ry="7" fill="#e8dcc8"/>
-              <rect x="26" y="52" width="58" height="30" rx="5" transform="rotate(-8 55 67)" fill="#e8c99c" stroke="#8c5e3c" stroke-width="2.2"/>
-              <circle cx="55" cy="67" r="6" fill="#faf5ec" stroke="#8c5e3c" stroke-width="1.8"/>
-              <text x="55" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#6b4423" font-family="sans-serif">F</text>
-              <rect x="62" y="36" width="36" height="22" rx="5" transform="rotate(14 80 47)" fill="#f0d9b5" stroke="#b67b4b" stroke-width="2.2"/>
-              <circle cx="80" cy="47" r="4" fill="#faf5ec" stroke="#b67b4b" stroke-width="1.6"/>
-              <circle cx="34" cy="88" r="7" fill="#f0d9b5" stroke="#8c5e3c" stroke-width="2"/>
-              <circle cx="48" cy="92" r="6" fill="#e8c99c" stroke="#8c5e3c" stroke-width="2"/>
-              <text x="34" y="91" text-anchor="middle" font-size="8" font-weight="700" fill="#6b4423" font-family="sans-serif">F</text>
-            </svg>
-            Aucune transaction pour le moment.
-          </div>
-        `;
+        listeEl.innerHTML = `<div class="vide">Aucune transaction pour le moment.</div>`;
         return;
       }
 
+      const libellePoche = { budget: 'Mon budget', economie: 'Économies', autres: 'Argent des autres', objectif: 'Objectif' };
       const triees = [...transactions].sort((a, b) => b.id - a.id);
       listeEl.innerHTML = triees.map(t => {
         const d = new Date(t.date);
@@ -776,9 +602,10 @@
         const icone = t.type === 'entree'
           ? `<svg viewBox="0 0 24 24" fill="none" stroke="#6f9464" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`
           : `<svg viewBox="0 0 24 24" fill="none" stroke="#b85c4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`;
-        let sousTitre = dateStr;
+        let sousTitre = dateStr + ' · ' + (libellePoche[t.poche] || 'Mon budget');
+        if (t.poche === 'objectif' && t.nomObjectif) sousTitre += ' (' + t.nomObjectif + ')';
+        if (t.poche === 'autres' && t.pourQuoiAutres) sousTitre += ' (' + t.pourQuoiAutres + ')';
         if (t.lieu) sousTitre += ' · ' + t.lieu;
-        if (t.estArgentDesAutres) sousTitre += ' · argent des autres' + (t.pourQuoiAutres ? ' (' + t.pourQuoiAutres + ')' : '');
         return `
           <div class="transaction">
             <div class="tx-icon">${icone}</div>
@@ -787,26 +614,32 @@
               <div class="tx-date">${sousTitre}</div>
             </div>
             <div class="tx-montant ${t.type}">${signe} ${t.montant.toLocaleString('fr-FR')}</div>
-            <button class="tx-supprimer" onclick="supprimer(${t.id})">✕</button>
+            <div class="tx-actions">
+              <button class="tx-action modifier" onclick="ouvrirModale(${t.id})">✎</button>
+              <button class="tx-action supprimer" onclick="supprimer(${t.id})">✕</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
+    // Initialisation
     document.getElementById('date').value = new Date().toISOString().split('T')[0];
     document.getElementById('eco-mode').value = economie.mode || 'objectif';
     document.getElementById('eco-objectif').value = economie.objectif || '';
     document.getElementById('eco-quotidien').value = economie.quotidien || '';
+    document.getElementById('type').addEventListener('change', majChampsFormulaire);
+    document.getElementById('poche-entree').addEventListener('change', majChampsFormulaire);
+    document.getElementById('poche-depense').addEventListener('change', majChampsFormulaire);
     changerModeEco();
+    majChampsFormulaire();
     afficher();
   </script>
 
-  <!-- Service worker pour le mode hors ligne -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js');
     }
   </script>
-
 </body>
 </html>
